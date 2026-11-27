@@ -59,6 +59,14 @@ evapotranspiration, and DWS groundwater level records.
   evapotranspiration panels. Each panel is labelled with its most recent
   data.
 
+## Irrigation water use – extending with WaPOR V3
+
+WaPOR V2 ends in 2020/21. `gee/steenkoppies_wapor_v3_irrigation.ipynb` (Colab) computes the
+annual precipitation deficit with WaPOR V3 and prints a `var V3 = {...}` block to paste into
+`index.html`. The dashboard scales V3 to V2 over 2018/19–2020/21. The authorised (WARMS) volume
+is set in the `AUTHORISED` block of the same script; while it is `null` the panel shows
+"to be added".
+
 ## Credits
 
 Developed for the **Water Research Observatory (WRO)**, Agricultural

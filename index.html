@@ -242,23 +242,258 @@
   <!-- ===== IRRIGATION MONITORING ===== -->
   <div class="sec">Irrigation Monitoring</div>
 
-  <div class="panel">
-    <h3>Annual Net Irrigation Water Use</h3>
+  <div class="panel" id="irr-panel">
+    <h3>Annual Irrigation Water Use &ndash; Estimated vs Authorised</h3>
     <p style="font-size:0.83em;color:#7f8c8d;margin-bottom:10px;">
-      Annual net irrigation water use per hydrological year (Dec&ndash;Nov),
+      Annual irrigation water use per hydrological year (Dec&ndash;Nov),
       reproducing the method of Viviers &amp; van der Laan (2025): the annual
       sum of monthly precipitation deficits (ET<sub>a</sub>&nbsp;&minus;&nbsp;P,
-      floored at zero) over cultivated fields, converted to gross abstraction
-      by applying a precipitation efficiency of
-      70% and an irrigation efficiency
-      of 80%
-      (net = deficit ÷ 0.56).
-      The shaded band marks published groundwater abstraction estimates of
-      20&ndash;30&nbsp;Mm³/yr. These figures use WaPOR V2 (the paper's product),
-      so they match the published values (12.7 and 9.3&nbsp;Mm³/yr for 2018/19
-      and 2019/20) but currently extend only to 2020/21.
+      floored at zero) over actively cultivated pixels, scaled to an
+      abstraction-equivalent volume by dividing by the precipitation efficiency
+      &times; irrigation efficiency (paper defaults 70% and 80%, i.e. &divide;&nbsp;0.56).
+      The paper reports this volume as &ldquo;net irrigation water use&rdquo;.
+      Bars use the sliders below; whiskers show the range for precipitation
+      efficiency 60&ndash;80% and irrigation efficiency 70&ndash;90%.
+      <span id="irr-src-note"></span>
     </p>
-    <div>                            <div id="irr" class="plotly-graph-div" style="height:380px; width:100%;"></div>            <script type="text/javascript">                                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("irr")) {                    Plotly.newPlot(                        "irr",                        [{"hovertemplate":"%{x}<br>Net irrigation: %{y:.1f} Mm\u00b3/yr<extra></extra>","marker":{"color":"#2980b9"},"name":"Net irrigation","opacity":0.85,"text":["12.7","9.3","8.8"],"textposition":"outside","x":["2018/19","2019/20","2020/21"],"y":[12.66,9.3,8.84],"type":"bar","xaxis":"x","yaxis":"y"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmapgl":[{"type":"heatmapgl","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"showgrid":false},"yaxis":{"anchor":"x","domain":[0.0,1.0],"showgrid":true,"gridcolor":"#f0f0f0","rangemode":"tozero"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Net Irrigation Water Use (Mm\u00b3/yr)","x":0.5,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"shapes":[{"fillcolor":"orange","line":{"width":0},"opacity":0.08,"type":"rect","x0":0,"x1":1,"xref":"x domain","y0":20,"y1":30,"yref":"y"}],"title":{"font":{"size":13,"color":"#1a3a5c"},"text":"Irrigation Monitoring \u2014 Annual Net Water Use (WaPOR V2)"},"margin":{"l":60,"r":20,"t":50,"b":40},"plot_bgcolor":"white","paper_bgcolor":"white","showlegend":false,"height":380},                        {"displayModeBar": true, "displaylogo": false, "modeBarButtonsToRemove": ["lasso2d", "select2d"], "responsive": true}                    )                };                            </script>        </div>
+
+    <div class="irr-ctrl">
+      <label>Precipitation efficiency
+        <input type="range" id="irr-pe" min="50" max="100" step="5" value="70">
+        <b id="irr-pe-v">70%</b></label>
+      <label>Irrigation efficiency
+        <input type="range" id="irr-ie" min="60" max="95" step="5" value="80">
+        <b id="irr-ie-v">80%</b></label>
+      <button type="button" id="irr-reset">Reset to paper defaults</button>
+    </div>
+
+    <div id="irr" style="height:400px;width:100%;"></div>
+    <div id="irr-stats" class="irr-stats"></div>
+
+    <details class="irr-why" open>
+      <summary>Why are the estimates below the 20&ndash;30&nbsp;Mm³/yr band?</summary>
+      <ul>
+        <li><b>The method matters.</b> In the same paper, the simpler area-based
+          calculation (mean WaPOR irrigated crop water use of 1&nbsp;090&nbsp;mm/yr minus
+          mean annual rainfall of 652&ndash;733&nbsp;mm/yr, over the 6&nbsp;065&nbsp;ha
+          irrigated in 2021) gives <b>21.7&ndash;26.6&nbsp;Mm³/yr</b>, within the band of
+          published groundwater abstraction estimates. The pixel-based monthly sum
+          shown here only counts pixels in months when they are actively cultivated,
+          and 250&ndash;300&nbsp;m pixels mix crops with field edges, roads and fallow land.</li>
+        <li><b>WaPOR underestimates crop water use here.</b> WaPOR-based crop water
+          use was 250&ndash;300&nbsp;mm/yr lower than crop-model estimates for the
+          compartment, which carries straight through to a smaller deficit.</li>
+        <li id="irr-why-eff"></li>
+      </ul>
+      <p><b>How to read it:</b> treat the bars as a conservative lower bound on
+        irrigation abstraction. The year-to-year trend and the spatial pattern
+        (maps below) are more robust than the absolute volume.</p>
+    </details>
+
+    <style>
+      .irr-ctrl{display:flex;flex-wrap:wrap;gap:18px;align-items:center;
+        font-size:0.84em;color:#34495e;margin:4px 0 8px;padding:8px 12px;
+        background:#f4f6f7;border-radius:6px;}
+      .irr-ctrl label{display:flex;align-items:center;gap:8px;}
+      .irr-ctrl input[type=range]{width:150px;}
+      .irr-ctrl b{min-width:36px;display:inline-block;color:#1a3a5c;}
+      .irr-ctrl button{background:#fff;border:1px solid #d5dbdb;color:#34495e;
+        padding:3px 10px;border-radius:4px;cursor:pointer;font-size:0.95em;}
+      .irr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+        margin:10px 0 6px;}
+      .irr-stats .s{background:#f8fafc;border:1px solid #e5e8ea;border-radius:6px;
+        padding:8px 12px;}
+      .irr-stats .l{font-size:0.72em;color:#7f8c8d;text-transform:uppercase;
+        letter-spacing:.04em;}
+      .irr-stats .v{font-size:1.35em;font-weight:700;color:#1a3a5c;line-height:1.2;}
+      .irr-stats .t{font-size:0.75em;color:#95a5a6;}
+      .irr-why{font-size:0.84em;color:#34495e;margin:10px 0 6px;
+        background:#fffaf0;border:1px solid #f5deb3;border-radius:6px;padding:8px 14px;}
+      .irr-why summary{cursor:pointer;font-weight:600;color:#1a3a5c;}
+      .irr-why ul{margin:8px 0 6px 18px;}
+      .irr-why li{margin-bottom:5px;}
+      @media(max-width:900px){.irr-stats{grid-template-columns:1fr;}}
+    </style>
+
+    <script>
+    (function(){
+      /* ================= CONFIGURATION ================= */
+
+      // Item 1 – authorised groundwater use for the compartment (Mm³/yr).
+      // Leave volume_Mm3 as null until the WARMS / lawful-use figure is confirmed;
+      // the dashboard then shows a "to be added" note instead of a line.
+      var AUTHORISED = {
+        volume_Mm3: null,
+        label: "Registered groundwater use (WARMS)",
+        source: ""            // e.g. "DWS WARMS extract, Nov 2026"
+      };
+
+      // Published literature band of irrigation groundwater abstraction.
+      var LIT_BAND = [20, 30];
+
+      // WaPOR V2 – annual precipitation deficit (Mm³/yr, before efficiencies),
+      // back-calculated from the published/dashboard values at ÷0.56
+      // (12.66, 9.30, 8.84 Mm³/yr).
+      var V2 = {
+        years:   ["2018/19", "2019/20", "2020/21"],
+        deficit: [12.66*0.56, 9.30*0.56, 8.84*0.56]
+      };
+
+      // Item 2 – WaPOR V3 annual deficit (Mm³/yr, before efficiencies), pasted
+      // from the Colab notebook output (steenkoppies_wapor_v3_irrigation.ipynb).
+      // Must include the 2018/19–2020/21 overlap years: V3 is scaled to V2
+      // over the overlap so the extended series stays consistent with the paper.
+      var V3 = {
+        years:   [],
+        deficit: [],
+        source:  ""
+      };
+
+      /* ================================================= */
+
+      var RANGE = {peLo:0.60, peHi:0.80, ieLo:0.70, ieHi:0.90};
+
+      // V2→V3 scaling over the overlap years
+      var k = null, overlap = [];
+      if (V3.years.length) {
+        var s2 = 0, s3 = 0;
+        V2.years.forEach(function(y, i){
+          var j = V3.years.indexOf(y);
+          if (j >= 0) { s2 += V2.deficit[i]; s3 += V3.deficit[j]; overlap.push(y); }
+        });
+        if (s3 > 0 && overlap.length) k = s2 / s3;
+      }
+
+      // Combined series: V2 years, then scaled V3 years after the V2 record
+      var years = V2.years.slice(), def = V2.deficit.slice(),
+          prod = V2.years.map(function(){ return "V2"; });
+      if (k !== null) {
+        V3.years.forEach(function(y, j){
+          if (V2.years.indexOf(y) < 0) {
+            years.push(y); def.push(V3.deficit[j] * k); prod.push("V3");
+          }
+        });
+      }
+
+      var srcNote = document.getElementById("irr-src-note");
+      if (k !== null) {
+        srcNote.innerHTML = " 2018/19&ndash;2020/21 use WaPOR V2 (the paper's product). " +
+          "Later years use WaPOR V3, scaled by &times;" + k.toFixed(2) +
+          " so that V3 matches V2 over the " + overlap.length + " overlap years.";
+      } else {
+        srcNote.innerHTML = " Figures use WaPOR V2 (the paper's product) and match the " +
+          "published values (12.7 and 9.3&nbsp;Mm³/yr for 2018/19 and 2019/20). " +
+          "WaPOR V2 ends in 2020/21; the WaPOR V3 extension is pending.";
+      }
+
+      function fmt(x){ return x.toFixed(1); }
+
+      function draw(){
+        var pe = +document.getElementById("irr-pe").value / 100,
+            ie = +document.getElementById("irr-ie").value / 100;
+        document.getElementById("irr-pe-v").textContent = Math.round(pe*100) + "%";
+        document.getElementById("irr-ie-v").textContent = Math.round(ie*100) + "%";
+
+        var vol = def.map(function(d){ return d / (pe*ie); }),
+            hi  = def.map(function(d){ return d / (RANGE.peLo*RANGE.ieLo); }),
+            lo  = def.map(function(d){ return d / (RANGE.peHi*RANGE.ieHi); });
+
+        function trace(tag, name, colour){
+          var idx = []; prod.forEach(function(p,i){ if (p===tag) idx.push(i); });
+          return {
+            type:"bar", name:name,
+            x: idx.map(function(i){ return years[i]; }),
+            y: idx.map(function(i){ return vol[i]; }),
+            text: idx.map(function(i){ return fmt(vol[i]); }),
+            textposition:"inside", insidetextanchor:"end", textfont:{color:"#fff", size:13},
+            marker:{color:colour}, opacity:0.9,
+            error_y:{type:"data", symmetric:false, color:"#7f8c8d", thickness:1.2, width:6,
+              array: idx.map(function(i){ return Math.max(hi[i]-vol[i],0); }),
+              arrayminus: idx.map(function(i){ return Math.max(vol[i]-lo[i],0); })},
+            customdata: idx.map(function(i){ return [lo[i], hi[i]]; }),
+            hovertemplate:"%{x}<br>Estimated use: %{y:.1f} Mm³/yr" +
+              "<br>Range: %{customdata[0]:.1f}–%{customdata[1]:.1f} Mm³/yr" +
+              "<extra>" + name + "</extra>"
+          };
+        }
+
+        var data = [trace("V2", "WaPOR V2", "#2980b9")];
+        if (prod.indexOf("V3") >= 0) data.push(trace("V3", "WaPOR V3 (scaled to V2)", "#16a085"));
+
+        var shapes = [{type:"rect", xref:"x domain", x0:0, x1:1, yref:"y",
+          y0:LIT_BAND[0], y1:LIT_BAND[1], fillcolor:"orange", opacity:0.10, line:{width:0}}];
+        var ann = [{xref:"x domain", x:0.99, xanchor:"right", yref:"y", y:LIT_BAND[1],
+          yanchor:"top", showarrow:false, font:{size:11, color:"#b9770e"},
+          text:"Published abstraction estimates (" + LIT_BAND[0] + "–" + LIT_BAND[1] + " Mm³/yr)"}];
+        var ymax = Math.max(LIT_BAND[1], Math.max.apply(null, hi)) * 1.12;
+
+        if (AUTHORISED.volume_Mm3 !== null) {
+          shapes.push({type:"line", xref:"x domain", x0:0, x1:1, yref:"y",
+            y0:AUTHORISED.volume_Mm3, y1:AUTHORISED.volume_Mm3,
+            line:{color:"#c0392b", width:2, dash:"dash"}});
+          ann.push({xref:"x domain", x:0.01, xanchor:"left", yref:"y",
+            y:AUTHORISED.volume_Mm3, yanchor:"bottom", showarrow:false,
+            font:{size:11, color:"#c0392b"},
+            text:AUTHORISED.label + ": " + fmt(AUTHORISED.volume_Mm3) + " Mm³/yr"});
+          ymax = Math.max(ymax, AUTHORISED.volume_Mm3 * 1.12);
+        }
+
+        Plotly.react("irr", data, {
+          margin:{l:60, r:20, t:20, b:40}, height:400,
+          plot_bgcolor:"white", paper_bgcolor:"white", barmode:"group",
+          showlegend: data.length > 1, legend:{orientation:"h", y:1.08, x:0},
+          yaxis:{title:{text:"Mm³/yr"}, range:[0, ymax], gridcolor:"#f0f0f0"},
+          xaxis:{showgrid:false, type:"category"},
+          shapes:shapes, annotations:ann
+        }, {displayModeBar:true, displaylogo:false,
+            modeBarButtonsToRemove:["lasso2d","select2d"], responsive:true});
+
+        // Efficiency explainer (computed so it stays true as years are added)
+        var hiMax = Math.max.apply(null, hi);
+        document.getElementById("irr-why-eff").innerHTML = hiMax < LIT_BAND[0] ?
+          "<b>Efficiency assumptions widen the range but don&rsquo;t close the gap.</b> " +
+          "Even at the least favourable plausible efficiencies (whisker tops), the " +
+          "pixel-based estimate stays below " + LIT_BAND[0] + "&nbsp;Mm³/yr (maximum " + fmt(hiMax) + ")." :
+          "<b>Efficiency assumptions matter.</b> At the least favourable plausible " +
+          "efficiencies (whisker tops) the estimate reaches " + fmt(hiMax) +
+          "&nbsp;Mm³/yr, within or above the published band.";
+
+        // Summary stats
+        var n = years.length, last = n - 1,
+            mean = vol.reduce(function(a,b){ return a+b; }, 0) / n;
+        var authHtml;
+        if (AUTHORISED.volume_Mm3 !== null) {
+          var pct = 100 * vol[last] / AUTHORISED.volume_Mm3;
+          authHtml = '<div class="l">' + years[last] + ' as share of authorised</div>' +
+            '<div class="v">' + Math.round(pct) + '%</div>' +
+            '<div class="t">' + fmt(vol[last]) + ' of ' + fmt(AUTHORISED.volume_Mm3) +
+            ' Mm³/yr' + (AUTHORISED.source ? ' &middot; ' + AUTHORISED.source : '') + '</div>';
+        } else {
+          authHtml = '<div class="l">Authorised volume (WARMS)</div>' +
+            '<div class="v" style="color:#b0b7bd;">to be added</div>' +
+            '<div class="t">Registered / lawful use for the compartment</div>';
+        }
+        document.getElementById("irr-stats").innerHTML =
+          '<div class="s"><div class="l">Latest year (' + years[last] + ')</div>' +
+            '<div class="v">' + fmt(vol[last]) + ' Mm³/yr</div>' +
+            '<div class="t">range ' + fmt(lo[last]) + '–' + fmt(hi[last]) + ' Mm³/yr</div></div>' +
+          '<div class="s"><div class="l">Mean ' + years[0] + '–' + years[last] + '</div>' +
+            '<div class="v">' + fmt(mean) + ' Mm³/yr</div>' +
+            '<div class="t">' + n + ' hydrological years</div></div>' +
+          '<div class="s">' + authHtml + '</div>';
+      }
+
+      ["irr-pe","irr-ie"].forEach(function(id){
+        document.getElementById(id).addEventListener("input", draw);
+      });
+      document.getElementById("irr-reset").addEventListener("click", function(){
+        document.getElementById("irr-pe").value = 70;
+        document.getElementById("irr-ie").value = 80;
+        draw();
+      });
+      draw();
+    })();
+    </script>
   </div>
 
   <div class="panel">
